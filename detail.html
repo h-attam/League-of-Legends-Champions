@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Champion Details - LoL Info</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/champions.css">
+    <link rel="stylesheet" href="css/detail.css"> </head>
+<body>
+    <nav class="nav-back">
+        <a href="index.html" class="btn-back">
+            <span>&larr; Back to Champions</span>
+        </a>
+    </nav>
+
+    <main class="detail-container">
+        <div id="loadingSpinner" class="loader">
+            <div class="loader__spinner"></div>
+            <p class="loader__text">Summoning Champion Details...</p>
+        </div>
+
+        <article id="championDetail" class="champion-detail hidden">
+            <section class="detail-hero" id="heroSection">
+                <div class="detail-hero__content">
+                    <h1 id="charName" class="detail-hero__name"></h1>
+                    <h2 id="charTitle" class="detail-hero__title"></h2>
+                    <div id="charTags" class="detail-hero__tags"></div>
+                </div>
+            </section>
+
+            <div class="detail-grid">
+                <div class="detail-info">
+                    <div class="info-box">
+                        <h3>Lore</h3>
+                        <p id="charLore" class="lore-text"></p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h3>Base Statistics</h3>
+                        <ul id="charStats" class="stats-list"></ul>
+                    </div>
+                </div>
+
+                <div class="detail-abilities">
+                    <h3>Abilities</h3>
+                    <div class="abilities-wrapper">
+                        <div id="abilityIcons" class="ability-icons">
+                            </div>
+                        <div id="abilityDescription" class="ability-description">
+                            <h4 id="spellName">Hover an ability</h4>
+                            <p id="spellDesc">to see details.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <script type="module" src="js/detail.js"></script>
+</body>
+</html>

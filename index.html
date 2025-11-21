@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoL Champions Info System</title>
+    <meta name="description" content="Interactive League of Legends champions showcase using Data Dragon API">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/champions.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Beaufort+LoL:wght@500;700&family=Spiegel:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__title">Legends of Runeterra</h1>
+            <div class="search-bar">
+                <input type="text" id="searchInput" class="search-bar__input" placeholder="Search champions..." aria-label="Search champions">
+                <div class="filter-group">
+                    <select id="roleFilter" class="filter-group__select">
+                        <option value="all">All Roles</option>
+                        <option value="Fighter">Fighter</option>
+                        <option value="Tank">Tank</option>
+                        <option value="Mage">Mage</option>
+                        <option value="Assassin">Assassin</option>
+                        <option value="Marksman">Marksman</option>
+                        <option value="Support">Support</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div id="loadingSpinner" class="loader">
+            <div class="loader__spinner"></div>
+            <p class="loader__text">Summoning Champions...</p>
+        </div>
+
+        <div id="errorMessage" class="error-message hidden">
+            <p>Connection severed. Check your orb (internet) and try again.</p>
+        </div>
+
+        <section id="championGrid" class="champion-grid"></section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 LoL Info System. Data provided by Data Dragon.</p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

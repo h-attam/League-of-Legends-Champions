@@ -1,0 +1,192 @@
+{
+    "projectContext": {
+      "name": "League of Legends Champions Information System",
+      "description": "An interactive web application showcasing LoL champions' stories, abilities, visuals, and statistics using free APIs",
+      "techStack": ["HTML5", "CSS3", "JavaScript", "Free APIs"],
+      "theme": "League of Legends theme - dark, epic, fantasy"
+    },
+    "designRules": {
+      "colorPalette": {
+        "primary": "#0A1428",
+        "secondary": "#C8AA6E", 
+        "accent": "#091428",
+        "text": "#F0E6D2",
+        "danger": "#C89B3C"
+      },
+      "typography": {
+        "headers": "'Times New Roman', serif",
+        "body": "Arial, sans-serif"
+      },
+      "layout": {
+        "responsive": true,
+        "mobileFirst": true,
+        "maxWidth": "1400px"
+      }
+    },
+    "fileStructure": {
+      "required": true,
+      "structure": [
+        "index.html",
+        "css/",
+        "  style.css",
+        "  champions.css", 
+        "  responsive.css",
+        "js/",
+        "  main.js",
+        "  champions.js",
+        "  api.js",
+        "  utils.js",
+        "assets/",
+        "  images/",
+        "  icons/"
+      ]
+    },
+    "dataSources": {
+      "freeAPIs": {
+        "primary": "Data Dragon CDN (Completely Free)",
+        "endpoints": [
+          "https://ddragon.leagueoflegends.com/cdn/14.2.1/data/en_US/champion.json",
+          "https://ddragon.leagueoflegends.com/cdn/14.2.1/data/en_US/champion/{champion}.json",
+          "https://ddragon.leagueoflegends.com/cdn/14.2.1/img/champion/{champion}.png",
+          "https://ddragon.leagueoflegends.com/cdn/14.2.1/img/spell/{spell}.png"
+        ],
+        "features": [
+          "No API key required",
+          "Free champion data",
+          "Free images and icons", 
+          "Regular updates"
+        ]
+      },
+      "fallback": {
+        "localData": "data/champions.json",
+        "placeholderImages": "https://via.placeholder.com/120x120?text=Champion"
+      }
+    },
+    "featureRequirements": {
+      "championShowcase": {
+        "required": [
+          "Champion grid view",
+          "Search and filter (role, difficulty, etc.)",
+          "Champion detail page", 
+          "Abilities and passive display",
+          "Statistics visualization",
+          "Lore/story section"
+        ]
+      },
+      "interactiveElements": {
+        "required": [
+          "Hover effects",
+          "Clickable ability icons",
+          "Responsive design",
+          "Loading animations"
+        ]
+      }
+    },
+    "codingStandards": {
+      "html": {
+        "semantic": true,
+        "seoFriendly": true,
+        "ariaLabels": true
+      },
+      "css": {
+        "methodology": "BEM",
+        "preprocessor": "CSS Variables",
+        "animations": "CSS transitions and keyframes"
+      },
+      "javascript": {
+        "version": "ES6+",
+        "modules": true,
+        "errorHandling": true,
+        "apiCalls": "Fetch API with error handling"
+      }
+    },
+    "apiImplementation": {
+      "dataFetching": {
+        "approach": "Direct CDN calls to Data Dragon",
+        "codeExample": "
+          async function fetchChampions() {
+            try {
+              const response = await fetch('https://ddragon.leagueoflegends.com/cdn/14.2.1/data/en_US/champion.json');
+              const data = await response.json();
+              return data.data;
+            } catch (error) {
+              console.error('API Error:', error);
+              return fallbackData;
+            }
+          }
+        ",
+        "caching": "LocalStorage for performance"
+      },
+      "imageHandling": {
+        "urlTemplate": "https://ddragon.leagueoflegends.com/cdn/14.2.1/img/champion/{champion}.png",
+        "fallback": "Local placeholder images"
+      }
+    },
+    "componentSpecifications": {
+      "championCard": {
+        "elements": [
+          "Champion image",
+          "Name", 
+          "Title",
+          "Role icons",
+          "Difficulty stars",
+          "Hover effects"
+        ],
+        "interactions": [
+          "Click for detail page",
+          "Hover growth animation"
+        ]
+      },
+      "championDetail": {
+        "sections": [
+          "Hero section (large image and basic info)",
+          "Lore/story",
+          "Abilities grid",
+          "Statistics (health, mana, damage, etc.)",
+          "Tips (gameplay advice)"
+        ]
+      }
+    },
+    "performanceRules": {
+      "optimizations": [
+        "Lazy loading for images",
+        "Debounced search (300ms)",
+        "Efficient API calls",
+        "LocalStorage caching"
+      ],
+      "loading": [
+        "Skeleton screens",
+        "Loading spinners", 
+        "Progressive image loading"
+      ]
+    },
+    "errorHandling": {
+      "scenarios": [
+        "API unavailable",
+        "Image loading failed", 
+        "Invalid search query",
+        "Network issues"
+      ],
+      "solutions": [
+        "Fallback to local data",
+        "Display error messages",
+        "Show placeholder images"
+      ]
+    },
+    "aiInstructions": {
+      "whenGeneratingCode": [
+        "Use Data Dragon CDN endpoints",
+        "Implement proper error handling for API calls",
+        "Add loading states for better UX",
+        "Use CSS variables for theming",
+        "Make sure all images use CDN URLs",
+        "Include fallback mechanisms"
+      ],
+      "whenDebugging": [
+        "Check Data Dragon URL patterns",
+        "Verify champion names in API calls",
+        "Test network connectivity",
+        "Validate JSON responses"
+      ]
+    }
+  }
